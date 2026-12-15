@@ -1,6 +1,6 @@
 # LocknAlert Home Assistant Integration
 
-This custom Home Assistant integration exposes a `locknalert_eldercare.trigger_fall_alert` service that relays fall detections to the LocknAlert companion app backend. When you call the service, it POSTs to `https://api.locknalert.co.za/v1/homeassistant/fall_detected` with the payload expected by the platform so any connected mobile or web client receives the alert instantly.
+This custom Home Assistant integration exposes a `locknalert_eldercare.trigger_fall_alert` service that relays fall detections to the LocknAlert companion app backend. When you call the service, it POSTs to `https://eldercare.locknalert.co.za/v1/homeassistant/fall_detected` with the payload expected by the platform so any connected mobile or web client receives the alert instantly.
 
 ## Installation
 

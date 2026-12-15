@@ -10,15 +10,13 @@ DOMAIN: Final = "locknalert_eldercare"
 
 # The LocknAlert API. Fixed on purpose: tokens are only ever sent here, so a
 # misconfiguration or a malicious "custom server" can never receive them.
-API_BASE_URL: Final = "https://api.locknalert.co.za"
-# The sign-in page runs on the Eldercare origin (the one registered with Google)
-SIGN_IN_BASE_URL: Final = "https://eldercare.locknalert.co.za"
-OAUTH2_AUTHORIZE_URL: Final = f"{SIGN_IN_BASE_URL}/eldercare/oauth/authorize"
+API_BASE_URL: Final = "https://eldercare.locknalert.co.za"
+OAUTH2_AUTHORIZE_URL: Final = f"{API_BASE_URL}/eldercare/oauth/authorize"
 OAUTH2_TOKEN_URL: Final = f"{API_BASE_URL}/v1/oauth/token"
 OAUTH2_REVOKE_URL: Final = f"{API_BASE_URL}/v1/oauth/revoke"
 STATUS_URL: Final = f"{API_BASE_URL}/v1/integrations/household/status"
 # The same status pushed as soon as it changes (token in the header, never the URL)
-PUSH_URL: Final = "wss://api.locknalert.co.za/v1/integrations/household/ws"
+PUSH_URL: Final = "wss://eldercare.locknalert.co.za/v1/integrations/household/ws"
 
 # The public OAuth client registered for this integration (PKCE, no secret)
 OAUTH2_CLIENT_ID: Final = "locknalert-home-assistant"
