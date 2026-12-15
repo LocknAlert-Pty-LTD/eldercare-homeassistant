@@ -1,0 +1,14 @@
+{
+  "domain": "locknalert_eldercare",
+  "name": "LocknAlert ElderCare",
+  "codeowners": ["@LocknAlert-Pty-LTD"],
+  "config_flow": true,
+  "dependencies": ["auth", "http", "repairs"],
+  "after_dependencies": ["my"],
+  "documentation": "https://github.com/LocknAlert-Pty-LTD/eldercare-homeassistant",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/LocknAlert-Pty-LTD/eldercare-homeassistant/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
