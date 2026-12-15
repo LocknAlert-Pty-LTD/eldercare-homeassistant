@@ -42,7 +42,7 @@ from .const import (
     entry_unique_id,
     normalize_serial,
 )
-from .oauth import async_revoke_token
+from .oauth import async_ensure_implementation, async_revoke_token
 
 STEP_GOOGLE = "google"
 STEP_ACCOUNT = "locknalert_account"
@@ -112,6 +112,8 @@ class LocknAlertFlowHandler(AbstractOAuth2FlowHandler, domain=DOMAIN):
         Returns:
             The sign-in method menu, or an abort.
         """
+        # async_setup doesn't run before a first setup flow: register the sign-in
+        async_ensure_implementation(self.hass)
         # LocknAlert only accepts My Home Assistant as the sign-in redirect
         if "my" not in self.hass.config.components:
             return self.async_abort(reason="my_home_assistant_required")

@@ -7,12 +7,13 @@ import logging
 from typing import Any, Final, override
 
 from aiohttp import ClientError
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import OAuth2TokenRequestConnectionError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.config_entry_oauth2_flow import (
     LocalOAuth2Implementation,
     LocalOAuth2ImplementationWithPkce,
+    async_register_implementation,
 )
 from yarl import URL
 
@@ -30,6 +31,8 @@ _LOGGER = logging.getLogger(__name__)
 
 # Abandoned setup flows leave a verifier behind; keep at most this many
 _MAX_PENDING_VERIFIERS: Final = 32
+# hass.data marker: the sign-in implementation has been registered
+_REGISTERED_KEY: Final = f"{DOMAIN}_oauth_implementation_registered"
 # The longest verifier RFC 7636 allows (more entropy)
 _VERIFIER_LENGTH: Final = 128
 
@@ -122,6 +125,21 @@ class LocknAlertOAuth2Implementation(LocalOAuth2Implementation):
                 "code_verifier": verifier,
             }
         )
+
+
+@callback
+def async_ensure_implementation(hass: HomeAssistant) -> None:
+    """Register the LocknAlert sign-in if it isn't registered yet.
+
+    Home Assistant runs ``async_setup`` only once an entry is set up, not when a
+    config flow starts, so the first setup flow must register it itself.
+
+    Args:
+        hass: The Home Assistant instance.
+    """
+    if _REGISTERED_KEY not in hass.data:
+        hass.data[_REGISTERED_KEY] = True
+        async_register_implementation(hass, DOMAIN, LocknAlertOAuth2Implementation(hass))
 
 
 async def async_revoke_token(hass: HomeAssistant, token: str) -> None:

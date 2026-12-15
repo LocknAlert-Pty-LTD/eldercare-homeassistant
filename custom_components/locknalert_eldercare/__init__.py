@@ -12,14 +12,13 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.config_entry_oauth2_flow import (
     OAuth2Session,
     async_get_config_entry_implementation,
-    async_register_implementation,
 )
 from homeassistant.helpers.typing import ConfigType
 
 from .api import LocknAlertApiClient
 from .const import CONF_PERSON_REF, CONF_SERIAL, DOMAIN
 from .coordinator import LocknAlertConfigEntry, LocknAlertCoordinator
-from .oauth import LocknAlertOAuth2Implementation, async_revoke_token
+from .oauth import async_ensure_implementation, async_revoke_token
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -39,7 +38,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         True.
     """
     del config
-    async_register_implementation(hass, DOMAIN, LocknAlertOAuth2Implementation(hass))
+    async_ensure_implementation(hass)
     return True
 
 
