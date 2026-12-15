@@ -1,6 +1,6 @@
 # LocknAlert Home Assistant Integration
 
-This custom Home Assistant integration exposes a `locknalert.trigger_fall_alert` service that relays fall detections to the LocknAlert companion app backend. When you call the service, it POSTs to `https://api.locknalert.co.za/v1/homeassistant/fall_detected` with the payload expected by the platform so any connected mobile or web client receives the alert instantly.
+This custom Home Assistant integration exposes a `locknalert_eldercare.trigger_fall_alert` service that relays fall detections to the LocknAlert companion app backend. When you call the service, it POSTs to `https://api.locknalert.co.za/v1/homeassistant/fall_detected` with the payload expected by the platform so any connected mobile or web client receives the alert instantly.
 
 ## Installation
 
@@ -12,7 +12,7 @@ This custom Home Assistant integration exposes a `locknalert.trigger_fall_alert`
 
 ### Manual installation
 
-1. Copy the `custom_components/locknalert` directory into your Home Assistant `config/custom_components` folder.
+1. Copy the `custom_components/locknalert_eldercare` directory into your Home Assistant `config/custom_components` folder.
 2. Restart Home Assistant to load the new integration.
 
 ## Configuration
@@ -25,12 +25,12 @@ LocknAlert is configured entirely from the Home Assistant UI:
 
 ## Service usage
 
-After configuring the integration, call the service `locknalert.trigger_fall_alert`. Provide either `serial` or `serial_number`; if neither is supplied, the integration falls back to the serial number configured in the integration options. `title`, `message`, and `room_name` fall back to the defaults defined in the integration settings if you omit them. Unknown keys are preserved so you can embed structured metadata for your automations.
+After configuring the integration, call the service `locknalert_eldercare.trigger_fall_alert`. Provide either `serial` or `serial_number`; if neither is supplied, the integration falls back to the serial number configured in the integration options. `title`, `message`, and `room_name` fall back to the defaults defined in the integration settings if you omit them. Unknown keys are preserved so you can embed structured metadata for your automations.
 
 Example service call:
 
 ```yaml
-service: locknalert.trigger_fall_alert
+service: locknalert_eldercare.trigger_fall_alert
 data:
   serial: "LNA-DEVICE-001"
   room_name: "Bedroom"
@@ -53,6 +53,6 @@ data:
 
 ## Development
 
-* `custom_components/locknalert/__init__.py` contains the integration logic and service registration.
-* `custom_components/locknalert/services.yaml` documents the service fields for the Home Assistant UI.
-* `custom_components/locknalert/manifest.json` registers the integration with Home Assistant.
+* `custom_components/locknalert_eldercare/__init__.py` contains the integration logic and service registration.
+* `custom_components/locknalert_eldercare/services.yaml` documents the service fields for the Home Assistant UI.
+* `custom_components/locknalert_eldercare/manifest.json` registers the integration with Home Assistant.
