@@ -1,6 +1,6 @@
 {
-  "name": "LocknAlert",
-  "domains": ["locknalert"],
+  "name": "LocknAlert ElderCare",
+  "domains": ["locknalert_eldercare"],
   "country": ["ZA"],
   "render_readme": true
 }
